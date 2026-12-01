@@ -1,0 +1,45 @@
+PANDUAN MEMASANG SCANNER LJK & MEMBUAT APK
+==========================================
+
+A. PASANG DI INTERNET (GitHub Pages, gratis)
+1. Daftar/masuk di github.com. Catat username Anda, misalnya: guruirfan
+2. Klik "New repository".
+   Nama repository HARUS: guruirfan.github.io  (ganti dengan username Anda)
+   Pilih Public, lalu Create repository.
+3. Klik "uploading an existing file", seret SEMUA isi folder ini
+   (index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png,
+   shot-beranda.png, shot-hasil.png, .nojekyll), lalu "Commit changes".
+   Catatan: file .nojekyll tersembunyi; kalau tidak terlihat, buat file baru
+   bernama .nojekyll (isi kosong) lewat "Add file > Create new file".
+4. Buka Settings > Pages > Branch: main > Save. Tunggu 1-2 menit.
+5. Aplikasi aktif di: https://guruirfan.github.io
+   Bagikan link ini. Di HP: buka dengan Chrome > "Pasang di layar utama".
+
+B. MEMBUAT APK (PWABuilder, gratis)
+1. Buka https://www.pwabuilder.com, masukkan link dari langkah A.5, klik Start.
+2. Klik "Package for stores" > Android > "Generate Package".
+   - Package ID: misalnya id.sch.mtsn5magetan.scannerljk
+   - App name: Scanner LJK
+   - Biarkan pilihan lain bawaan.
+3. Unduh file ZIP hasilnya. Isinya:
+   - *.apk               -> file untuk dipasang/dibagikan ke HP
+   - *.aab               -> hanya untuk Google Play Store
+   - signing.keystore dan signing-key-info.txt -> SIMPAN BAIK-BAIK,
+     dibutuhkan bila membuat APK versi baru dengan nama paket yang sama
+   - assetlinks.json
+4. Agar APK tampil penuh tanpa baris alamat di atas:
+   di repository GitHub, "Add file > Create new file", nama file:
+   .well-known/assetlinks.json
+   lalu salin isi assetlinks.json dari ZIP PWABuilder, Commit.
+5. Kirim file .apk ke HP (WhatsApp/Drive), buka, izinkan
+   "Instal dari sumber tidak dikenal", lalu Instal.
+
+C. PEMBARUAN
+- Perubahan aplikasi cukup dengan mengganti index.html di GitHub.
+  APK yang sudah terpasang ikut terbarui saat HP terhubung internet;
+  tidak perlu membuat APK baru.
+
+D. CATATAN
+- Data peserta dan nilai tersimpan di HP masing-masing pengguna.
+  Gunakan Pengaturan > Backup data secara berkala.
+- Aplikasi ini disesuaikan untuk desain LJK MTsN 5 Magetan yang sekarang.
