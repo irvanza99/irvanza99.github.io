@@ -1,45 +1,61 @@
-PANDUAN MEMASANG SCANNER LJK & MEMBUAT APK
-==========================================
+PANDUAN SCANNER LJK (versi 1.1)
+===============================
 
-A. PASANG DI INTERNET (GitHub Pages, gratis)
-1. Daftar/masuk di github.com. Catat username Anda, misalnya: guruirfan
-2. Klik "New repository".
-   Nama repository HARUS: guruirfan.github.io  (ganti dengan username Anda)
-   Pilih Public, lalu Create repository.
-3. Klik "uploading an existing file", seret SEMUA isi folder ini
-   (index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png,
-   shot-beranda.png, shot-hasil.png, .nojekyll), lalu "Commit changes".
-   Catatan: file .nojekyll tersembunyi; kalau tidak terlihat, buat file baru
-   bernama .nojekyll (isi kosong) lewat "Add file > Create new file".
-4. Buka Settings > Pages > Branch: main > Save. Tunggu 1-2 menit.
-5. Aplikasi aktif di: https://guruirfan.github.io
-   Bagikan link ini. Di HP: buka dengan Chrome > "Pasang di layar utama".
+DUA MODE
+- Manual       : scan -> nilai langsung tampil + bunyi -> guru mencatat ->
+                 tekan "Selanjutnya". Cukup isi kunci jawaban.
+- Terintegrasi : nilai masuk ke data siswa (nomor peserta, kelas, nama).
+                 Data diambil dari data total admin (Google Spreadsheet)
+                 atau diunggah sendiri oleh guru.
+Ganti mode di Beranda atau Pengaturan.
 
-B. MEMBUAT APK (PWABuilder, gratis)
-1. Buka https://www.pwabuilder.com, masukkan link dari langkah A.5, klik Start.
-2. Klik "Package for stores" > Android > "Generate Package".
-   - Package ID: misalnya id.sch.mtsn5magetan.scannerljk
-   - App name: Scanner LJK
-   - Biarkan pilihan lain bawaan.
-3. Unduh file ZIP hasilnya. Isinya:
-   - *.apk               -> file untuk dipasang/dibagikan ke HP
-   - *.aab               -> hanya untuk Google Play Store
-   - signing.keystore dan signing-key-info.txt -> SIMPAN BAIK-BAIK,
-     dibutuhkan bila membuat APK versi baru dengan nama paket yang sama
+Arti bunyi:
+- 2 nada naik  : berhasil, tidak ada yang perlu dicek
+- 3 nada       : berhasil, tapi ada yang perlu dicek (ganda / nomor tak terbaca)
+- dengung rendah: bingkai LJK tidak ditemukan, ulangi foto
+
+
+A. PASANG DI INTERNET (GitHub Pages)
+1. Repository bernama: <username>.github.io  (contoh: irvanza99.github.io)
+2. Unggah SEMUA isi folder ini ke repository (Add file > Upload files),
+   termasuk config.json dan .nojekyll. File dengan nama sama akan diganti.
+3. Settings > Pages > Branch: main, folder / (root) > Save.
+4. Aplikasi aktif di https://<username>.github.io
+
+
+B. DATA SISWA TOTAL (khusus admin)
+1. Unggah "Template Data Siswa Total.xlsx" ke Google Drive, buka,
+   lalu File > Simpan sebagai Google Spreadsheet.
+2. Satu versi data = satu tab. Kolom: Nomor Peserta | Kelas | Nama | Nilai.
+   Kolom Nomor Peserta berformat Teks biasa.
+3. Tulis nama tiap tab versi di tab VERSI (kolom A, sama persis).
+4. Bagikan > Akses umum > "Siapa saja yang memiliki link" > Pelihat.
+5. Salin link spreadsheet. Di GitHub buka config.json > ikon pensil (Edit),
+   tempel link di antara tanda kutip:
+       {
+         "sheet": "https://docs.google.com/spreadsheets/d/xxxx/edit"
+       }
+   lalu Commit changes. Semua guru otomatis memakai link ini.
+6. Menambah versi baru kapan saja: buat tab baru + tulis namanya di VERSI.
+   Tidak perlu mengubah aplikasi.
+
+Guru: Data Peserta > "Muat daftar versi data" > pilih versi > pilih kelas >
+"Gunakan data". Data tersimpan di HP sehingga bisa dipakai tanpa internet.
+Sebelum mengganti data, ekspor dulu nilainya (aplikasi akan mengingatkan).
+
+
+C. MEMBUAT APK (PWABuilder)
+1. Buka https://www.pwabuilder.com, masukkan https://<username>.github.io, Start.
+2. Package for stores > Android > Generate Package.
+   Package ID contoh: id.sch.mtsn5magetan.scannerljk ; App name: Scanner LJK
+3. Unduh ZIP hasilnya:
+   - *.apk  -> dipasang/dibagikan ke HP
+   - signing.keystore + signing-key-info.txt -> SIMPAN, untuk APK versi berikutnya
    - assetlinks.json
-4. Agar APK tampil penuh tanpa baris alamat di atas:
-   di repository GitHub, "Add file > Create new file", nama file:
-   .well-known/assetlinks.json
-   lalu salin isi assetlinks.json dari ZIP PWABuilder, Commit.
-5. Kirim file .apk ke HP (WhatsApp/Drive), buka, izinkan
-   "Instal dari sumber tidak dikenal", lalu Instal.
+4. Di GitHub: Add file > Create new file, nama: .well-known/assetlinks.json
+   isi dengan isi assetlinks.json dari ZIP, Commit. (agar APK tampil penuh)
+5. Kirim .apk ke HP, buka, izinkan "Instal dari sumber tidak dikenal", Instal.
 
-C. PEMBARUAN
-- Perubahan aplikasi cukup dengan mengganti index.html di GitHub.
-  APK yang sudah terpasang ikut terbarui saat HP terhubung internet;
-  tidak perlu membuat APK baru.
 
-D. CATATAN
-- Data peserta dan nilai tersimpan di HP masing-masing pengguna.
-  Gunakan Pengaturan > Backup data secara berkala.
-- Aplikasi ini disesuaikan untuk desain LJK MTsN 5 Magetan yang sekarang.
+D. PEMBARUAN
+Cukup ganti index.html di GitHub. HP dan APK ikut terbarui saat online.
