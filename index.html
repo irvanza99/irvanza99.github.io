@@ -43,6 +43,7 @@ main{padding:0 max(5vw,18px) 48px;margin-top:-28px}
 .app p{margin:0;color:var(--mute);font-size:15px}
 .app a.open{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;text-decoration:none;font-weight:900}
 .app a.open:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.app .plat{font-size:13px;font-weight:800;color:var(--mute)}
 .app .last{font-size:12.5px;font-weight:800;color:var(--acc2)}
 .soon{border:2px dashed var(--line);border-radius:20px;display:grid;place-items:center;text-align:center;color:var(--mute);padding:24px;min-height:180px}
 footer{max-width:980px;margin:0 auto;padding:0 max(5vw,18px) 32px;color:var(--mute);font-size:13px}
@@ -52,27 +53,36 @@ footer{max-width:980px;margin:0 auto;padding:0 max(5vw,18px) 32px;color:var(--mu
 <header><div class="wrap">
   <small>irvanza99.github.io</small>
   <h1>Kumpulan Aplikasi</h1>
-  <p>Aplikasi buatan M. Irfan Zainuri. Pilih aplikasi, lalu pasang di layar utama HP agar bisa dibuka cepat dan tanpa internet.</p>
+  <p>Aplikasi buatan M. Irfan Zainuri. Di HP, pasang aplikasi di layar utama. Di komputer, unduh berkas instalasinya.</p>
 </div></header>
 <main>
   <div class="grid" id="grid"></div>
 </main>
-<footer>Setiap aplikasi menyimpan datanya sendiri di HP masing-masing pengguna.</footer>
+<footer>Setiap aplikasi menyimpan datanya sendiri. Aplikasi di HP dan komputer tidak berbagi data.</footer>
 <script>
 {
   // Tambah aplikasi baru cukup dengan menambah satu baris di daftar ini.
   const APPS = [
     { nama: 'Scanner LJK', url: './scanner-ljk/', ikon: './scanner-ljk/icon-192.png', tag: 'MTsN 5 Magetan',
-      ket: 'Pindai lembar jawaban komputer dengan kamera HP; nilai langsung terhitung dan masuk ke data siswa.', simpan: 'scanner-ljk-v1' },
+      ket: 'Pindai lembar jawaban komputer dengan kamera HP; nilai langsung terhitung dan masuk ke data siswa.', simpan: 'scanner-ljk-v1', jenis: 'web' },
+    { nama: 'HaidCare', url: 'https://irvanza99.github.io/HaidCare/', ikon: 'https://irvanza99.github.io/HaidCare/icon-192.png', tag: 'Madrasah',
+      ket: 'Pencatatan data siswi untuk petugas madrasah. Bisa dipasang di HP sebagai aplikasi.', jenis: 'web' },
+    // Contoh aplikasi komputer (.exe). Isi unduh dengan tautan berkas di GitHub Releases.
+    // { nama: 'Nama Aplikasi', ikon: './nama-app/icon-192.png', tag: 'Madrasah', ket: 'Deskripsi singkat.', jenis: 'desktop', unduh: 'https://github.com/irvanza99/NAMA-REPO/releases/latest' },
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const used = k => { try { return !!localStorage.getItem(k); } catch (e) { return false; } };
+  const tombol = a => a.jenis === 'desktop'
+    ? `<a class="open" href="${esc(a.unduh)}">Unduh untuk Windows <span aria-hidden="true">↓</span></a>`
+    : `<a class="open" href="${esc(a.url)}">Buka ${esc(a.nama)} <span aria-hidden="true">›</span></a>`;
+  const platform = a => a.jenis === 'desktop' ? 'Aplikasi komputer (.exe)' : 'Aplikasi web · bisa dipasang di HP dan komputer';
   document.getElementById('grid').innerHTML = APPS.map(a => `
     <article class="app">
       <div class="top"><img src="${esc(a.ikon)}" alt=""><div><h2>${esc(a.nama)}</h2>${a.tag ? `<span class="tag">${esc(a.tag)}</span>` : ''}</div></div>
       <p>${esc(a.ket)}</p>
-      ${a.simpan && used(a.simpan) ? '<span class="last">● Pernah dipakai di HP ini — data Anda tetap ada</span>' : ''}
-      <a class="open" href="${esc(a.url)}">Buka ${esc(a.nama)} <span aria-hidden="true">›</span></a>
+      <span class="plat">${esc(platform(a))}</span>
+      ${a.simpan && used(a.simpan) ? '<span class="last">● Pernah dipakai di perangkat ini — data Anda tetap ada</span>' : ''}
+      ${tombol(a)}
     </article>`).join('') + '<div class="soon">Aplikasi lain akan muncul di sini.</div>';
 }
 </script>
