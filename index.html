@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aplikasi · M. Irfan Zainuri</title>
-<meta name="description" content="Kumpulan aplikasi buatan M. Irfan Zainuri.">
+<meta name="description" content="Katalog aplikasi buatan M. Irfan Zainuri: aplikasi madrasah dan game belajar anak.">
 <meta name="theme-color" content="#14322a">
 <link rel="icon" href="icon-192.png">
 <script>
@@ -18,72 +18,198 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: rak aplikasi pribadi yang rapi dan tenang.
-IDEA: papan nama di pintu ruang kerja: satu kartu per aplikasi.
-PICTURE: kartu aplikasi dengan ikon besar dan tombol Buka.
-COLOUR and TYPE: hijau tua tinta, kertas krem pucat, aksen hijau segar; Nunito.
+VOICE: rak aplikasi pribadi yang rapi, hangat, dan mudah dicari.
+IDEA: katalog / daftar isi: satu kartu bersampul per aplikasi, aplikasi terbaru disorot.
+COLOUR and TYPE: hijau tua tinta, krem pucat, aksen hijau segar dan emas; Nunito.
 LAYOUT: satu kolom di HP, kisi dua-tiga kolom di layar lebar.
 */
-:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0f1613);--card:light-dark(#fff,#18221d);--ink:light-dark(#14322a,#e6efe9);--mute:light-dark(#5b6d64,#9fb2a7);--line:light-dark(#dfe7e1,#2a3830);--acc:#1f9d48;--acc2:#0d7a33}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f6f3,#0f1613);--card:light-dark(#fff,#18221d);--ink:light-dark(#14322a,#e6efe9);
+  --mute:light-dark(#5b6d64,#9fb2a7);--line:light-dark(#dfe7e1,#2a3830);--chip:light-dark(#e9f1eb,#1d2b24);
+  --acc:#1f9d48;--acc2:#0d7a33;--emas:#f5b82e;--emas2:#c98a0b;--shadow:0 10px 30px light-dark(#0d3a2414,#0006)}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,Roboto,system-ui,sans-serif;overflow-x:clip}
-header{background:linear-gradient(135deg,#14322a,#0d4d24);color:#fff;padding:clamp(28px,6vw,56px) 0 clamp(40px,7vw,72px)}
-header .wrap,main,footer{width:min(980px,calc(100% - 2*max(5vw,18px)));margin:0 auto}
-header small{display:block;opacity:.75;font-weight:700;margin-bottom:6px}
-h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.08;font-weight:900;text-wrap:balance}
-header p{margin:10px 0 0;opacity:.85;max-width:56ch}
-main{padding:0 0 48px;margin-top:-28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.app{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px #0d3a2412}
-.app .top{display:flex;gap:14px;align-items:center}
-.app img{width:60px;height:60px;border-radius:16px;flex:none;box-shadow:0 4px 12px #0d7a3333}
+.wrap{width:min(1040px,calc(100% - 2*max(4.5vw,16px)));margin:0 auto}
+a{color:inherit}
+
+/* ===== Header bermotif ===== */
+header{position:relative;color:#fff;padding:clamp(26px,6vw,54px) 0 clamp(74px,10vw,104px);overflow:hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath d='M40 6l9.9 24.1L74 40l-24.1 9.9L40 74l-9.9-24.1L6 40l24.1-9.9z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 85% 10%,#2c8a4e 0,transparent 45%),
+    linear-gradient(135deg,#0f2a22,#14322a 45%,#0d4d24)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:46px;background:var(--bg);clip-path:ellipse(70% 100% at 50% 100%)}
+.profil{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.avatar{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#14322a;
+  background:linear-gradient(135deg,#ffe08a,var(--emas));box-shadow:0 6px 16px #0005,inset 0 2px 0 #fff8}
+.profil b{display:block;font-size:17px;font-weight:900}
+.profil small{opacity:.75;font-weight:700}
+h1{margin:0;font-size:clamp(32px,6.5vw,52px);line-height:1.05;font-weight:900;text-wrap:balance;letter-spacing:-.5px}
+h1 span{color:#ffe08a}
+header p{margin:12px 0 0;opacity:.88;max-width:58ch;font-size:clamp(15px,2.2vw,17px)}
+.ringkas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ringkas span{background:#ffffff1a;border:1px solid #ffffff2e;border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:800;backdrop-filter:blur(4px)}
+
+main{margin-top:calc(-1 * clamp(56px,8vw,80px));position:relative;z-index:1;padding-bottom:40px}
+
+/* ===== Sorotan aplikasi terbaru ===== */
+.sorot{display:grid;grid-template-columns:1.1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:26px}
+.sorot .sampul{position:relative;min-height:240px;background:#8fd3ff center/cover no-repeat}
+.sorot .sampul::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--card));}
+.sorot .isi{padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:10px;justify-content:center}
+.lencana-baru{align-self:flex-start;background:linear-gradient(135deg,#ffe08a,var(--emas));color:#5a3a00;font-size:12px;font-weight:900;letter-spacing:.6px;border-radius:99px;padding:4px 11px;text-transform:uppercase;box-shadow:0 3px 0 var(--emas2)}
+.sorot .judul{display:flex;align-items:center;gap:14px}
+.sorot .judul img{width:68px;height:68px;border-radius:18px;box-shadow:0 6px 16px #0d7a3340}
+.sorot h2{margin:0;font-size:clamp(22px,3.4vw,30px);font-weight:900;line-height:1.1}
+.sorot p{margin:0;color:var(--mute)}
+@media (max-width:720px){.sorot{grid-template-columns:1fr}.sorot .sampul{min-height:190px}.sorot .sampul::after{background:linear-gradient(180deg,transparent 55%,var(--card))}}
+
+/* ===== Daftar isi: filter & cari ===== */
+.alat{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 16px}
+.alat h3{margin:0;font-size:20px;font-weight:900}
+.filter{display:flex;flex-wrap:wrap;gap:8px}
+.filter button{font:inherit;font-weight:800;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cari{flex:1 1 220px;max-width:320px;position:relative}
+.cari input{width:100%;font:inherit;font-weight:700;padding:10px 14px 10px 38px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cari svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute)}
+
+/* ===== Kartu aplikasi ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.app:hover{transform:translateY(-3px);box-shadow:0 16px 36px light-dark(#0d3a2422,#000a)}
+.app .sampul{height:96px;position:relative;background-size:cover;background-position:center}
+.app .ikon{position:absolute;left:18px;bottom:-30px;width:64px;height:64px;border-radius:18px;border:4px solid var(--card);background:var(--card);box-shadow:0 6px 14px #0d7a3333}
+.app .badan{padding:38px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .app h2{margin:0;font-size:20px;font-weight:900;line-height:1.15}
-.tag{display:inline-block;margin-top:3px;font-size:12px;font-weight:800;color:var(--acc2);background:light-dark(#e6f5ea,#173322);border-radius:99px;padding:2px 9px}
+.tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;color:var(--acc2);background:light-dark(#e6f5ea,#173322);border-radius:99px;padding:2px 9px}
 .app p{margin:0;color:var(--mute);font-size:15px}
-.app a.open{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;text-decoration:none;font-weight:900}
-.app a.open:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-.app .plat{font-size:13px;font-weight:800;color:var(--mute)}
+.fitur{display:flex;flex-wrap:wrap;gap:6px}
+.fitur span{font-size:12.5px;font-weight:800;color:var(--mute);background:var(--chip);border-radius:8px;padding:3px 8px}
 .app .last{font-size:12.5px;font-weight:800;color:var(--acc2)}
-.soon{border:2px dashed var(--line);border-radius:20px;display:grid;place-items:center;text-align:center;color:var(--mute);padding:24px;min-height:180px}
-footer{padding:0 0 32px;color:var(--mute);font-size:13px}
+a.open{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;text-decoration:none;font-weight:900;box-shadow:0 4px 0 #0a5a26;transition:transform .08s}
+a.open:active{transform:translateY(3px);box-shadow:0 1px 0 #0a5a26}
+a.open:focus-visible,.filter button:focus-visible,.cari input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+a.open.emas{background:linear-gradient(135deg,#ffcf4d,var(--emas2));color:#3a2600;box-shadow:0 4px 0 #8a5c00}
+.kosong{grid-column:1/-1;text-align:center;color:var(--mute);padding:28px}
+.soon{border:2px dashed var(--line);border-radius:22px;display:grid;place-items:center;text-align:center;color:var(--mute);padding:24px;min-height:200px}
+.soon b{display:block;font-size:30px;margin-bottom:4px}
+
+/* ===== Panduan pasang ===== */
+.panduan{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.panduan div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.panduan b{display:block;font-weight:900;margin-bottom:4px}
+.panduan p{margin:0;color:var(--mute);font-size:14.5px}
+footer{padding:6px 0 34px;color:var(--mute);font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <small>irvanza99.github.io</small>
-  <h1>Kumpulan Aplikasi</h1>
-  <p>Aplikasi buatan M. Irfan Zainuri. Di HP, pasang aplikasi di layar utama. Di komputer, unduh berkas instalasinya.</p>
+  <div class="profil"><div class="avatar" aria-hidden="true">IZ</div><div><b>M. Irfan Zainuri</b><small>irvanza99.github.io</small></div></div>
+  <h1>Katalog <span>Aplikasi</span></h1>
+  <p>Aplikasi madrasah dan game belajar buatan sendiri. Pilih aplikasinya, buka, lalu pasang di layar utama HP agar bisa dipakai seperti aplikasi biasa.</p>
+  <div class="ringkas" id="ringkas"></div>
 </div></header>
-<main>
-  <div class="grid" id="grid"></div>
+
+<main class="wrap">
+  <section id="sorot" aria-label="Aplikasi terbaru"></section>
+
+  <section aria-labelledby="judulDaftar">
+    <div class="alat">
+      <h3 id="judulDaftar">Daftar Aplikasi</h3>
+      <label class="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cari" type="search" placeholder="Cari aplikasi…" aria-label="Cari aplikasi"></label>
+    </div>
+    <div class="filter" id="filter" role="group" aria-label="Kategori" style="margin-bottom:16px"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="panduan" aria-label="Cara memasang">
+    <div><b>📱 Pasang di HP Android</b><p>Buka aplikasi di Chrome, ketuk menu ⋮, lalu pilih <em>Instal aplikasi</em> atau <em>Tambahkan ke layar utama</em>.</p></div>
+    <div><b>🍎 Pasang di iPhone</b><p>Buka di Safari, ketuk tombol Bagikan, lalu pilih <em>Tambah ke Layar Utama</em>.</p></div>
+    <div><b>💾 Data tetap aman</b><p>Setiap aplikasi menyimpan datanya di perangkat masing-masing. Aplikasi di HP dan komputer tidak berbagi data.</p></div>
+  </section>
 </main>
-<footer>Setiap aplikasi menyimpan datanya sendiri. Aplikasi di HP dan komputer tidak berbagi data.</footer>
+<footer>© M. Irfan Zainuri · Dibuat untuk madrasah dan anak-anak</footer>
+
 <script>
 {
   // Tambah aplikasi baru cukup dengan menambah satu baris di daftar ini.
+  // baru: true  → tampil sebagai sorotan di atas (ambil yang pertama).
+  // sampul: gambar sampul kartu (opsional); warna: gradasi sampul bila tanpa gambar.
   const APPS = [
-    { nama: 'Scanner LJK', url: './scanner-ljk/', ikon: './scanner-ljk/icon-192.png', tag: 'MTsN 5 Magetan',
-      ket: 'Pindai lembar jawaban komputer dengan kamera HP; nilai langsung terhitung dan masuk ke data siswa.', simpan: 'scanner-ljk-v1', jenis: 'web' },
-    { nama: 'HaidCare', url: 'https://irvanza99.github.io/HaidCare/', ikon: 'https://irvanza99.github.io/HaidCare/icon-192.png', tag: 'Madrasah',
-      ket: 'Pencatatan data siswi untuk petugas madrasah. Bisa dipasang di HP sebagai aplikasi.', jenis: 'web' },
+    { nama: "Petualangan Juz 'Amma", url: './juzamma/', ikon: './juzamma/icons/icon-192.png', tag: 'Belajar Anak', kategori: 'Belajar Anak',
+      ket: "Game hafalan Juz 'Amma untuk anak: dengar ayat, susun potongan ayat, kumpulkan bintang, dan rawat lebah Lebi.",
+      fitur: ['37 surah', 'Suara qari', 'Bisa offline'], simpan: 'petualanganJuzAmma:v1', jenis: 'web', baru: true,
+      sampul: './juzamma/img/latar-dunia.webp', warna: ['#4fb3ff', '#2b8cf0'] },
+    { nama: 'Scanner LJK', url: './scanner-ljk/', ikon: './scanner-ljk/icon-192.png', tag: 'MTsN 5 Magetan', kategori: 'Madrasah',
+      ket: 'Pindai lembar jawaban komputer dengan kamera HP; nilai langsung terhitung dan masuk ke data siswa.',
+      fitur: ['Kamera HP', 'Nilai otomatis'], simpan: 'scanner-ljk-v1', jenis: 'web', warna: ['#1f9d48', '#0d4d24'] },
+    { nama: 'HaidCare', url: 'https://irvanza99.github.io/HaidCare/', ikon: 'https://irvanza99.github.io/HaidCare/icon-192.png', tag: 'Madrasah', kategori: 'Madrasah',
+      ket: 'Pencatatan data siswi untuk petugas madrasah. Bisa dipasang di HP sebagai aplikasi.',
+      fitur: ['Untuk petugas', 'Bisa dipasang'], jenis: 'web', warna: ['#e86a9a', '#a8346a'] },
     // Contoh aplikasi komputer (.exe). Isi unduh dengan tautan berkas di GitHub Releases.
-    // { nama: 'Nama Aplikasi', ikon: './nama-app/icon-192.png', tag: 'Madrasah', ket: 'Deskripsi singkat.', jenis: 'desktop', unduh: 'https://github.com/irvanza99/NAMA-REPO/releases/latest' },
+    // { nama: 'Nama Aplikasi', ikon: './nama-app/icon-192.png', tag: 'Madrasah', kategori: 'Madrasah', ket: 'Deskripsi singkat.', jenis: 'desktop', unduh: 'https://github.com/irvanza99/NAMA-REPO/releases/latest', warna: ['#555', '#222'] },
   ];
+
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const used = k => { try { return !!localStorage.getItem(k); } catch (e) { return false; } };
-  const tombol = a => a.jenis === 'desktop'
-    ? `<a class="open" href="${esc(a.unduh)}">Unduh untuk Windows <span aria-hidden="true">↓</span></a>`
-    : `<a class="open" href="${esc(a.url)}">Buka ${esc(a.nama)} <span aria-hidden="true">›</span></a>`;
-  const platform = a => a.jenis === 'desktop' ? 'Aplikasi komputer (.exe)' : 'Aplikasi web · bisa dipasang di HP dan komputer';
-  document.getElementById('grid').innerHTML = APPS.map(a => `
-    <article class="app">
-      <div class="top"><img src="${esc(a.ikon)}" alt=""><div><h2>${esc(a.nama)}</h2>${a.tag ? `<span class="tag">${esc(a.tag)}</span>` : ''}</div></div>
-      <p>${esc(a.ket)}</p>
-      <span class="plat">${esc(platform(a))}</span>
-      ${a.simpan && used(a.simpan) ? '<span class="last">● Pernah dipakai di perangkat ini — data Anda tetap ada</span>' : ''}
-      ${tombol(a)}
-    </article>`).join('') + '<div class="soon">Aplikasi lain akan muncul di sini.</div>';
+  const tombol = (a, kelas = '') => a.jenis === 'desktop'
+    ? `<a class="open ${kelas}" href="${esc(a.unduh)}">Unduh untuk Windows <span aria-hidden="true">↓</span></a>`
+    : `<a class="open ${kelas}" href="${esc(a.url)}">${a.kategori === 'Belajar Anak' ? 'Main' : 'Buka'} ${esc(a.nama)} <span aria-hidden="true">›</span></a>`;
+  const platform = a => a.jenis === 'desktop' ? 'Aplikasi komputer (.exe)' : 'Web · bisa dipasang di HP & komputer';
+  const latar = a => a.sampul
+    ? `background-image:linear-gradient(180deg,#0000 40%,#0003),url('${esc(a.sampul)}'),linear-gradient(135deg,${a.warna[0]},${a.warna[1]})`
+    : `background-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22%3E%3Cpath d=%22M30 4l7 19 19 7-19 7-7 19-7-19-19-7 19-7z%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.16%22 stroke-width=%221.5%22/%3E%3C/svg%3E'),linear-gradient(135deg,${(a.warna || ['#1f9d48', '#0d4d24'])[0]},${(a.warna || ['#1f9d48', '#0d4d24'])[1]})`;
+  const ikonCadangan = a => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${(a.warna || ['#1f9d48'])[0]}"/><text x="32" y="42" font-family="Nunito,sans-serif" font-size="28" font-weight="900" fill="#fff" text-anchor="middle">${esc(a.nama[0])}</text></svg>`);
+  const img = (a, kelas = '') => `<img class="${kelas}" src="${esc(a.ikon)}" alt="" onerror="this.onerror=null;this.src='${ikonCadangan(a)}'">`;
+  const pernah = a => a.simpan && used(a.simpan) ? '<span class="last">● Pernah dipakai di perangkat ini, data Anda tetap ada</span>' : '';
+
+  // Ringkasan
+  const kategori = ['Semua', ...new Set(APPS.map(a => a.kategori))];
+  document.getElementById('ringkas').innerHTML =
+    `<span>📦 ${APPS.length} aplikasi</span>` + kategori.slice(1).map(k => `<span>${k === 'Madrasah' ? '🏫' : '🧒'} ${esc(k)}: ${APPS.filter(a => a.kategori === k).length}</span>`).join('') + '<span>✅ Bisa dipakai offline</span>';
+
+  // Sorotan
+  const s = APPS.find(a => a.baru);
+  if (s) document.getElementById('sorot').innerHTML = `
+    <article class="sorot">
+      <div class="sampul" style="${latar(s)}" role="img" aria-label="Sampul ${esc(s.nama)}"></div>
+      <div class="isi">
+        <span class="lencana-baru">✨ Terbaru</span>
+        <div class="judul">${img(s)}<div><h2>${esc(s.nama)}</h2><span class="tag">${esc(s.tag)}</span></div></div>
+        <p>${esc(s.ket)}</p>
+        <div class="fitur">${(s.fitur || []).map(f => `<span>${esc(f)}</span>`).join('')}</div>
+        ${pernah(s)}
+        ${tombol(s, 'emas')}
+      </div>
+    </article>`;
+
+  // Daftar + filter + cari
+  let aktif = 'Semua', kata = '';
+  const filter = document.getElementById('filter'), grid = document.getElementById('grid');
+  const gambarFilter = () => filter.innerHTML = kategori.map(k => `<button type="button" aria-pressed="${k === aktif}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+  const gambarDaftar = () => {
+    const daftar = APPS.filter(a => (aktif === 'Semua' || a.kategori === aktif) &&
+      (!kata || (a.nama + ' ' + a.ket + ' ' + a.tag).toLowerCase().includes(kata)));
+    grid.innerHTML = (daftar.length ? daftar.map(a => `
+      <article class="app">
+        <div class="sampul" style="${latar(a)}">${img(a, 'ikon')}</div>
+        <div class="badan">
+          <div><h2>${esc(a.nama)}</h2>${a.tag ? `<span class="tag">${esc(a.tag)}</span>` : ''}</div>
+          <p>${esc(a.ket)}</p>
+          <div class="fitur">${(a.fitur || []).map(f => `<span>${esc(f)}</span>`).join('')}<span>${esc(platform(a))}</span></div>
+          ${pernah(a)}
+          ${tombol(a)}
+        </div>
+      </article>`).join('') : '<div class="kosong">Aplikasi tidak ditemukan.</div>')
+      + (aktif === 'Semua' && !kata ? '<div class="soon"><div><b>＋</b>Aplikasi lain akan muncul di sini.</div></div>' : '');
+  };
+  filter.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; aktif = b.dataset.k; gambarFilter(); gambarDaftar(); });
+  document.getElementById('cari').addEventListener('input', e => { kata = e.target.value.trim().toLowerCase(); gambarDaftar(); });
+  gambarFilter(); gambarDaftar();
 }
 </script>
 </body>
